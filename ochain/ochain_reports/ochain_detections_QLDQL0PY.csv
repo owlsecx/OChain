@@ -1,0 +1,22 @@
+module_key,technique,tactic,name,validate,severity_hint
+scan,T1046,Discovery,Network Service Discovery,Confirm detection/coverage for T1046 during OChain scan module,Medium
+remote_svc,T1021,Lateral Movement,Remote Services,Confirm detection/coverage for T1021 during OChain remote_svc module,High
+valid_accounts,T1078,Defense Evasion,Valid Accounts (Indicator),Confirm detection/coverage for T1078 during OChain valid_accounts module,Medium
+bruteforce,T1110,Credential Access,Brute Force (Indicator),Confirm detection/coverage for T1110 during OChain bruteforce module,High
+cmd,T1059,Execution,Command Interpreter (Local),Confirm detection/coverage for T1059 during OChain cmd module,Medium
+obfuscation,T1027,Defense Evasion,Obfuscated Files (Benign),Confirm detection/coverage for T1027 during OChain obfuscation module,Medium
+lateral_smb,T1021.002,Lateral Movement,SMB/Windows Admin Shares,Confirm detection/coverage for T1021.002 during OChain lateral_smb module,High
+lateral_ssh,T1021.004,Lateral Movement,SSH Lateral Movement,Confirm detection/coverage for T1021.004 during OChain lateral_ssh module,High
+lateral_rdp,T1021.001,Lateral Movement,RDP Lateral Movement,Confirm detection/coverage for T1021.001 during OChain lateral_rdp module,High
+priv_files,T1083,Discovery,File & Directory Discovery,Confirm detection/coverage for T1083 during OChain priv_files module,Medium
+net_share,T1135,Discovery,Network Share Discovery,Confirm detection/coverage for T1135 during OChain net_share module,Medium
+sys_info,T1082,Discovery,System Information Discovery,Confirm detection/coverage for T1082 during OChain sys_info module,Medium
+proc_disc,T1057,Discovery,Process Discovery,Confirm detection/coverage for T1057 during OChain proc_disc module,Medium
+cred_files,T1552,Credential Access,Unsecured Credentials,Confirm detection/coverage for T1552 during OChain cred_files module,High
+env_disc,T1614,Discovery,System Location Discovery,Confirm detection/coverage for T1614 during OChain env_disc module,Medium
+sched_task,T1053,Persistence,Scheduled Task (Indicator),Confirm detection/coverage for T1053 during OChain sched_task module,Medium
+startup,T1547,Persistence,Boot/Startup Locations,Confirm detection/coverage for T1547 during OChain startup module,Medium
+sudo_check,T1548,Privilege Escalation,Abuse Elevation Control,Confirm detection/coverage for T1548 during OChain sudo_check module,High
+suid_check,T1548.001,Privilege Escalation,SUID/GUID Binaries,Confirm detection/coverage for T1548.001 during OChain suid_check module,High
+world_write,T1222,Defense Evasion,World-Writable Paths,Confirm detection/coverage for T1222 during OChain world_write module,Medium
+container,T1610,Defense Evasion,Container Discovery,Confirm detection/coverage for T1610 during OChain container module,Medium

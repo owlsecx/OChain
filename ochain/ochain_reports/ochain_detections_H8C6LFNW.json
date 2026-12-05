@@ -1,0 +1,180 @@
+{
+  "tool": "OChain",
+  "version": "v1.1",
+  "generated_utc": "2026-12-05T23:46:18.507658Z",
+  "checklist": [
+    {
+      "module_key": "scan",
+      "technique": "T1046",
+      "tactic": "Discovery",
+      "name": "Network Service Discovery",
+      "validate": "Confirm detection/coverage for T1046 during OChain scan module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "remote_svc",
+      "technique": "T1021",
+      "tactic": "Lateral Movement",
+      "name": "Remote Services",
+      "validate": "Confirm detection/coverage for T1021 during OChain remote_svc module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "valid_accounts",
+      "technique": "T1078",
+      "tactic": "Defense Evasion",
+      "name": "Valid Accounts (Indicator)",
+      "validate": "Confirm detection/coverage for T1078 during OChain valid_accounts module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "bruteforce",
+      "technique": "T1110",
+      "tactic": "Credential Access",
+      "name": "Brute Force (Indicator)",
+      "validate": "Confirm detection/coverage for T1110 during OChain bruteforce module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "cmd",
+      "technique": "T1059",
+      "tactic": "Execution",
+      "name": "Command Interpreter (Local)",
+      "validate": "Confirm detection/coverage for T1059 during OChain cmd module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "obfuscation",
+      "technique": "T1027",
+      "tactic": "Defense Evasion",
+      "name": "Obfuscated Files (Benign)",
+      "validate": "Confirm detection/coverage for T1027 during OChain obfuscation module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "lateral_smb",
+      "technique": "T1021.002",
+      "tactic": "Lateral Movement",
+      "name": "SMB/Windows Admin Shares",
+      "validate": "Confirm detection/coverage for T1021.002 during OChain lateral_smb module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "lateral_ssh",
+      "technique": "T1021.004",
+      "tactic": "Lateral Movement",
+      "name": "SSH Lateral Movement",
+      "validate": "Confirm detection/coverage for T1021.004 during OChain lateral_ssh module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "lateral_rdp",
+      "technique": "T1021.001",
+      "tactic": "Lateral Movement",
+      "name": "RDP Lateral Movement",
+      "validate": "Confirm detection/coverage for T1021.001 during OChain lateral_rdp module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "priv_files",
+      "technique": "T1083",
+      "tactic": "Discovery",
+      "name": "File & Directory Discovery",
+      "validate": "Confirm detection/coverage for T1083 during OChain priv_files module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "net_share",
+      "technique": "T1135",
+      "tactic": "Discovery",
+      "name": "Network Share Discovery",
+      "validate": "Confirm detection/coverage for T1135 during OChain net_share module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "sys_info",
+      "technique": "T1082",
+      "tactic": "Discovery",
+      "name": "System Information Discovery",
+      "validate": "Confirm detection/coverage for T1082 during OChain sys_info module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "proc_disc",
+      "technique": "T1057",
+      "tactic": "Discovery",
+      "name": "Process Discovery",
+      "validate": "Confirm detection/coverage for T1057 during OChain proc_disc module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "cred_files",
+      "technique": "T1552",
+      "tactic": "Credential Access",
+      "name": "Unsecured Credentials",
+      "validate": "Confirm detection/coverage for T1552 during OChain cred_files module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "env_disc",
+      "technique": "T1614",
+      "tactic": "Discovery",
+      "name": "System Location Discovery",
+      "validate": "Confirm detection/coverage for T1614 during OChain env_disc module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "sched_task",
+      "technique": "T1053",
+      "tactic": "Persistence",
+      "name": "Scheduled Task (Indicator)",
+      "validate": "Confirm detection/coverage for T1053 during OChain sched_task module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "startup",
+      "technique": "T1547",
+      "tactic": "Persistence",
+      "name": "Boot/Startup Locations",
+      "validate": "Confirm detection/coverage for T1547 during OChain startup module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "sudo_check",
+      "technique": "T1548",
+      "tactic": "Privilege Escalation",
+      "name": "Abuse Elevation Control",
+      "validate": "Confirm detection/coverage for T1548 during OChain sudo_check module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "suid_check",
+      "technique": "T1548.001",
+      "tactic": "Privilege Escalation",
+      "name": "SUID/GUID Binaries",
+      "validate": "Confirm detection/coverage for T1548.001 during OChain suid_check module",
+      "severity_hint": "High"
+    },
+    {
+      "module_key": "world_write",
+      "technique": "T1222",
+      "tactic": "Defense Evasion",
+      "name": "World-Writable Paths",
+      "validate": "Confirm detection/coverage for T1222 during OChain world_write module",
+      "severity_hint": "Medium"
+    },
+    {
+      "module_key": "container",
+      "technique": "T1610",
+      "tactic": "Defense Evasion",
+      "name": "Container Discovery",
+      "validate": "Confirm detection/coverage for T1610 during OChain container module",
+      "severity_hint": "Medium"
+    }
+  ],
+  "notes": [
+    "OChain is host-centric (SSH, privesc, shares, credentials, lateral connectivity).",
+    "Pair with OCymulate for C2 HTTP/DNS beacon BAS.",
+    "Only private/loopback targets by default."
+  ]
+}
