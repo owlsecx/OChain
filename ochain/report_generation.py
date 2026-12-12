@@ -1,9 +1,25 @@
-from .chain import *  # noqa: F401,F403
-from . import chain as _chain
-globals().update({k: v for k, v in vars(_chain).items() if not k.startswith("__")})
+from __future__ import annotations
 
-#   REPORT GENERATION
-# ══════════════════════════════════════════════════════════════════════════════
+from . import logging_setup
+
+import os
+import platform
+import socket
+import subprocess
+from collections import Counter
+from dataclasses import asdict
+from datetime import datetime
+from typing import Any, Dict, List, Optional
+
+from .configuration_persistence import load_config
+from .constants_enumerations import APP_NAME, DEVELOPER, MITRE_MAP, REPORT_DIR, SEV_CLR, VERSION, WEBSITE
+from .data_classes import SimState
+from .event_logging_engine import _current_user
+from .file_i_o_helpers import atomic_write_json, write_csv, write_html_report, write_xml_report
+from .configuration_persistence import abs_path
+from .network_utilities import get_local_ip
+from .terminal_colors_styles import C, color
+from .data_classes import compute_risk, elapsed_str, now_iso, ok, print_header, risk_bar, risk_color, row, section, sev_color
 
 def build_report(state: SimState, profile: str) -> Dict[str, Any]:
     risk     = compute_risk(state.events)
@@ -44,11 +60,13 @@ def build_report(state: SimState, profile: str) -> Dict[str, Any]:
         "events":          events_dicts,
     }
 
+
 def _get_kernel_version() -> str:
     try:
         return subprocess.check_output(["uname", "-r"], text=True, timeout=3).strip()
     except Exception:
         return platform.release() or "N/A"
+
 
 def _generate_hardening_report(state: SimState) -> List[Dict[str, str]]:
     recs = []
@@ -118,6 +136,7 @@ def _generate_hardening_report(state: SimState) -> List[Dict[str, str]]:
     })
     return recs
 
+
 def save_report(
     state:         SimState,
     profile:       str,
@@ -175,6 +194,7 @@ def save_report(
         paths["timeline"] = state.timeline_path
 
     return paths
+
 
 def print_summary(state: SimState, profile: str):
     risk   = compute_risk(state.events)
@@ -247,5 +267,3 @@ def print_summary(state: SimState, profile: str):
     row("Session ID",state.session_id,    val_color=C.DIM)
     if state.operator:
         row("Operator", state.operator,   val_color=C.DIM)
-
-# ══════════════════════════════════════════════════════════════════════════════

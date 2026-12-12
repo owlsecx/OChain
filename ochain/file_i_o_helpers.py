@@ -1,9 +1,16 @@
-from .core import *  # noqa: F401,F403
-from . import core as _core
-globals().update({k: v for k, v in vars(_core).items() if not k.startswith("__")})
+from __future__ import annotations
 
-#   FILE I/O HELPERS
-# ══════════════════════════════════════════════════════════════════════════════
+from . import logging_setup
+
+import csv
+import json
+import os
+import re
+import tempfile
+import xml.etree.ElementTree as ET
+from typing import Any, Dict, List
+
+from .constants_enumerations import DEVELOPER, WEBSITE
 
 def atomic_write_json(path: str, data: Any):
     d = os.path.dirname(os.path.abspath(path)) or "."
@@ -18,11 +25,13 @@ def atomic_write_json(path: str, data: Any):
         except: pass
         raise
 
+
 def append_jsonl(path: str, obj: Any):
     d = os.path.dirname(os.path.abspath(path)) or "."
     os.makedirs(d, exist_ok=True)
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(obj, ensure_ascii=False, default=str) + "\n")
+
 
 def write_csv(path: str, rows: List[Dict[str, Any]]):
     if not rows:
@@ -32,6 +41,7 @@ def write_csv(path: str, rows: List[Dict[str, Any]]):
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
+
 
 def write_html_report(path: str, report: Dict[str, Any]):
     os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
@@ -166,10 +176,12 @@ def write_html_report(path: str, report: Dict[str, Any]):
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
 
+
 def sev_color_html(sev: str) -> str:
     m = {"Critical": "#f85149", "High": "#d29922",
          "Medium": "#e3b341", "Low": "#3fb950", "Info": "#58a6ff"}
     return m.get(sev, "#7d8590")
+
 
 def write_xml_report(path: str, report: Dict[str, Any]):
     root = ET.Element("OChainReport", version=report.get("version",""),
@@ -179,6 +191,7 @@ def write_xml_report(path: str, report: Dict[str, Any]):
     ET.indent(tree, space="  ")
     with open(path, "wb") as f:
         tree.write(f, xml_declaration=True, encoding="utf-8")
+
 
 def _dict_to_xml(parent: ET.Element, data: Any, tag: str = "item"):
     if isinstance(data, dict):
@@ -192,8 +205,7 @@ def _dict_to_xml(parent: ET.Element, data: Any, tag: str = "item"):
     else:
         parent.text = str(data)
 
+
 def _safe_xml_tag(s: str) -> str:
     s = re.sub(r"[^a-zA-Z0-9_\-]", "_", str(s))
     return s if s and s[0].isalpha() else "x_" + s
-
-# ══════════════════════════════════════════════════════════════════════════════

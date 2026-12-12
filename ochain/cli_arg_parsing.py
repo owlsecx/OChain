@@ -1,11 +1,28 @@
-from .menu import *  # noqa: F401,F403
-from . import menu as _menu
-globals().update({k: v for k, v in vars(_menu).items() if not k.startswith("__")})
+from __future__ import annotations
+import traceback
+import signal
 
-# ══════════════════════════════════════════════════════════════════════════════
-#   CLI ARG PARSING
-# ══════════════════════════════════════════════════════════════════════════════
+from .main_menu import main_menu
 
+from . import logging_setup
+
+import argparse
+import sys
+import textwrap
+from pathlib import Path
+from typing import List
+
+from .banner import banner
+from .configuration_persistence import load_config
+from .constants_enumerations import APP_NAME, DEVELOPER, ExitCode, MITRE_MAP, REPORT_DIR, VERSION, WEBSITE
+from .event_logging_engine import log_event, module_credentials, module_full_chain, module_lateral_movement, module_obfuscation, module_privesc, module_scan, module_shares, module_ssh, module_wmi
+from .file_i_o_helpers import atomic_write_json, write_csv
+from .configuration_persistence import _new_state, abs_path
+from .logging_setup import _flog
+from .report_generation import print_summary, save_report
+from .safety_guards import guard_target
+from .terminal_colors_styles import C, color
+from .data_classes import err, nfo, now_iso, ok, warn
 
 def export_mitre_coverage(out_path: str) -> str:
     """Export MITRE ATT&CK coverage map as JSON + CSV (defensive reporting)."""
@@ -181,7 +198,6 @@ def run_cli_module(args: argparse.Namespace) -> int:
     return int(ExitCode.OK)
 
 
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="OChain",
@@ -233,7 +249,41 @@ def parse_args() -> argparse.Namespace:
                         help="Non-interactive: affirm authorized testing (required for --module)")
     return parser.parse_args()
 
+
 def _sigint_handler(sig, frame):
     print(color(f"\n\n  [!] Interrupted — {WEBSITE}  🦉\n", C.YELLOW))
     _flog("warning", "OChain interrupted (SIGINT)")
     sys.exit(ExitCode.INTERRUPTED)
+
+
+def main() -> None:
+    signal.signal(signal.SIGINT, _sigint_handler)
+    try:
+        args = parse_args()
+        if args.mitre_export:
+            banner()
+            export_mitre_coverage(args.mitre_export)
+            sys.exit(ExitCode.OK)
+        if args.detection_report:
+            banner()
+            export_detection_report(args.detection_report)
+            sys.exit(ExitCode.OK)
+        if args.module:
+            rc = run_cli_module(args)
+            sys.exit(rc)
+        main_menu()
+    except EOFError:
+        print(color(f"\n\n  [✔] Goodbye! — {WEBSITE}  🦉\n", C.GREEN))
+        sys.exit(ExitCode.OK)
+    except KeyboardInterrupt:
+        print(color(f"\n\n  [✔] Terminated — {WEBSITE}  🦉\n", C.YELLOW))
+        sys.exit(ExitCode.OK)
+    except SystemExit as e:
+        code = int(str(e)) if str(e).lstrip("-").isdigit() else 0
+        if code not in (0, ExitCode.INTERRUPTED):
+            err(f"Exited with code {code}")
+        sys.exit(code)
+    except Exception as exc:
+        print(color(f"\n  [✘] Fatal error: {exc}", C.RED))
+        traceback.print_exc()
+        sys.exit(ExitCode.GENERAL_ERR)

@@ -1,0 +1,12 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Name=OChain
+GenericName=Propagation Path Discovery & Host BAS
+Comment=Host propagation-path discovery and BAS (SSH, privesc, shares, credentials) with MITRE mapping — distinct from OCymulate C2 beacon BAS
+Exec=OChain
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OAttack;
+StartupNotify=true

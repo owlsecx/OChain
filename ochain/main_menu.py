@@ -1,9 +1,24 @@
-from .config import *  # noqa: F401,F403
-from . import config as _config
-globals().update({k: v for k, v in vars(_config).items() if not k.startswith("__")})
+from __future__ import annotations
 
-#   MAIN MENU
-# ══════════════════════════════════════════════════════════════════════════════
+from . import logging_setup
+
+import platform
+import socket
+import sys
+import time
+import traceback
+from typing import Callable, Dict
+
+from .banner import banner
+from .configuration_persistence import config_interactive, load_config
+from .constants_enumerations import ExitCode, LOG_FILE, VERSION, WEBSITE
+from .event_logging_engine import _current_user
+from .help import show_help
+from .configuration_persistence import abs_path
+from .interactive_module_launchers import module_credentials_interactive, module_full_interactive, module_lateral_interactive, module_obfuscation_interactive, module_privesc_interactive, module_scan_interactive, module_shares_interactive, module_ssh_interactive, module_wmi_interactive
+from .logging_setup import _flog, setup_file_logger
+from .terminal_colors_styles import C, color
+from .data_classes import _divider, clear_screen, err, now_str, pause, warn
 
 def main_menu():
     cfg = load_config()
@@ -82,4 +97,3 @@ def main_menu():
         else:
             err("Invalid option. Type H for help or 0 to exit.")
             time.sleep(0.8)
-

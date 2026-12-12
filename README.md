@@ -1,26 +1,26 @@
 <h1 align="center">🦉 OChain</h1>
 
-<p align="center"><b>Propagation Path Discovery and Host BAS Engine</b><br/>
-with recon, credential indicators, SSH and privesc checks, and a MITRE ATT&CK map.</p>
+<p align="center"><b>Host Propagation-Path Discovery & Breach-and-Attack Simulation</b><br/>
+SSH · privilege escalation · shares · credentials — with MITRE ATT&CK mapping</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/Category-ODefense-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OAttack-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.1-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OChain/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OChain/releases/tag/v1.1"><b>⬇️ Download v1.1</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. This is a non-destructive simulation: no exploitation and no real authentication. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — Run against hosts you own or have explicit written permission to assess. Actions are safety-guarded and support `--dry-run`. Unauthorised use is illegal.
 
 ---
 
@@ -29,51 +29,48 @@ with recon, credential indicators, SSH and privesc checks, and a MITRE ATT&CK ma
 > 🔓 **OChain is fully open source.** The complete source code is published in this
 > repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
 
-OChain is a safe, non-destructive propagation-path and breach-and-attack
-simulation engine for authorised purple-team work. It discovers host
-propagation paths (SSH, privilege-escalation indicators, shares, credential
-exposure), maps MITRE ATT&CK coverage and validates network segmentation.
-Safety guards restrict it to private or loopback targets and require explicit
-operator authorisation. Artifacts are benign, timestamped and auto-cleaned.
-`--dry-run` plans and reports without network probes or file writes.
+OChain discovers how an attacker would propagate from a host — via SSH, privilege
+escalation, shares and reusable credentials — and runs these as a safety-guarded
+Breach-and-Attack Simulation (BAS). Every technique is mapped to MITRE ATT&CK,
+and it can export ATT&CK-coverage and detection reports. (This is the lateral /
+propagation BAS, distinct from OCymulate's C2-beacon BAS.)
 
 ---
 
 ## 💭 Why I built this
 
-I wanted a purple-team helper that stays on the host I am allowed to test,
-never tries a real login, and still shows the paths an attacker would look
-for — open ports, SSH key hygiene, sudo and SUID, shares, leftover
-credentials — with a MITRE map I can hand to the blue team. The safety
-guards and the dry-run mode are there so it cannot wander onto a public
-target by mistake.
+BAS tools are usually heavy SaaS agents. On an authorised engagement I just want
+to answer "from this host, where could an attacker go next, and would we detect
+it" — enumerate the SSH trust, the sudo misconfig, the open share, the reused
+credential, run each as a guarded simulation, and get the ATT&CK coverage and the
+detections it should have fired. I wanted that as one offline tool with a dry-run
+and hard safety guards, not a cloud platform. That is OChain.
 
 ---
 
 ## ✨ Features
 
-- Non-destructive modules: scan, credentials, wmi, ssh, obfuscation, lateral, privesc, shares, full chain
-- MITRE ATT&CK coverage export (`--mitre-export`) and expected-detection checklist (`--detection-report`)
-- Safety guards: private / loopback targets only, explicit `--yes` / `--i-authorize` required for CLI modules
-- `--dry-run` to plan and report without probes or writes
-- Stealth / normal / noisy profiles
-- JSON, CSV, HTML and XML report formats
-- Optional JSONL timeline logging
-- Interactive menu or single-module CLI
+- **Propagation-path discovery** — SSH trust, privesc, shares, credentials
+- **Breach-and-Attack Simulation** of each technique, **safety-guarded** with `--dry-run`
+- **MITRE ATT&CK** mapping for every event
+- **ATT&CK coverage** export (`--mitre-export`) and **detection report** (`--detection-report`)
+- Profiles (stealth / normal / noisy), structured exit codes, file logging
+- Interactive menu + non-interactive CLI modules
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- Python 3.8+ (standard library only)
+- Prebuilt binary: no Python needed
+- From source: Python 3.8+ (standard library only)
 
 ---
 
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OChain` from the
-[v1.0 release](https://github.com/owlsecx/OChain/releases/tag/v1.0):
+[v1.1 release](https://github.com/owlsecx/OChain/releases/tag/v1.1):
 
 ```bash
 chmod +x OChain
@@ -85,7 +82,8 @@ chmod +x OChain
 ```bash
 git clone https://github.com/owlsecx/OChain.git
 cd OChain
-python3 -m ochain --help
+python3 -m ochain --help        # run in place
+pip install .                  # or install the `OChain` command
 ```
 
 ---
@@ -93,14 +91,12 @@ python3 -m ochain --help
 ## 🚀 Usage
 
 ```bash
-OChain                                              # interactive menu
-OChain --mitre-export /tmp/ochain_mitre.json
-OChain --detection-report /tmp/ochain_detections.json
-OChain --module ssh --dry-run --yes
-OChain --module privesc --formats json,csv --yes
+OChain                                    # interactive menu
+OChain --mitre-export coverage.txt        # ATT&CK coverage (offline)
+OChain --detection-report detections.txt  # detection report (offline)
+OChain --module <name> --target <host> --dry-run
+OChain --version            # print version and exit
 ```
-
-Modules: `scan`, `credentials`, `wmi`, `ssh`, `obfuscation`, `lateral`, `privesc`, `shares`, `full`.
 
 `--help` lists every option.
 
@@ -108,32 +104,32 @@ Modules: `scan`, `credentials`, `wmi`, `ssh`, `obfuscation`, `lateral`, `privesc
 
 ## 🗂️ Project layout
 
+A Python package (`ochain/`):
+
 ```
 LICENSE
 README.md
 pyproject.toml
 .gitignore
+OChain.desktop
+ochain/
 ochain/__init__.py
 ochain/__main__.py
-ochain/chain.py
-ochain/cli.py
-ochain/config.py
-ochain/core.py
-ochain/credentials.py
-ochain/entry.py
-ochain/helptext.py
-ochain/interactive.py
-ochain/lateral.py
-ochain/menu.py
-ochain/net.py
-ochain/obfuscation.py
-ochain/privesc.py
-ochain/reportgen.py
-ochain/reports.py
-ochain/scan.py
-ochain/shares.py
-ochain/ssh.py
-ochain/wmi.py
+ochain/banner.py
+ochain/cli_arg_parsing.py
+ochain/configuration_persistence.py
+ochain/constants_enumerations.py
+ochain/data_classes.py
+ochain/event_logging_engine.py
+ochain/file_i_o_helpers.py
+ochain/help.py
+ochain/interactive_module_launchers.py
+ochain/logging_setup.py
+ochain/main_menu.py
+ochain/network_utilities.py
+ochain/report_generation.py
+ochain/safety_guards.py
+ochain/terminal_colors_styles.py
 ```
 
 ---
@@ -141,8 +137,8 @@ ochain/wmi.py
 ## 🔍 Transparency
 
 OChain is fully open source: the complete code is in this repository, so you can read
-exactly what it does. **No telemetry, no analytics, no licence check-in.** Verify it
-yourself — read the source.
+exactly what it does. **No telemetry, no analytics, no licence check-in.** It uses only the Python standard library.
+Verify it yourself — read the source.
 
 Release signing, GPL compliance and vulnerability reporting:
 [**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)

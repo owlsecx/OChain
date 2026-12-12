@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ochain"
 version = "1.1"
-description = "Safe propagation-path discovery and host BAS engine with MITRE ATT&CK mapping"
+description = "Host propagation-path discovery & BAS with MITRE ATT&CK mapping (authorised testing)"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "GPL-3.0" }
@@ -15,7 +15,7 @@ authors = [{ name = "khaled.s.haddad" }]
 Homepage = "https://owlsec.org"
 
 [project.scripts]
-OChain = "ochain.entry:main"
+OChain = "ochain.cli_arg_parsing:main"
 
 [tool.setuptools]
 packages = ["ochain"]

@@ -1,23 +1,12 @@
-"""OChain — Propagation Path Discovery and Host BAS Engine."""
+# OChain — offline attack-chain / detection builder and MITRE ATT&CK mapper.
+#
+# Models and logs attack chains, maps events to MITRE ATT&CK, and exports
+# coverage and detection reports — with guarded, safety-checked actions.
+#
+# Author  : khaled.s.haddad
+# Website : owlsec.org
 
-from .core import APP_NAME, VERSION, DEVELOPER, WEBSITE
-
-_ORDER = ['core', 'reports', 'net', 'scan', 'credentials', 'wmi', 'ssh', 'obfuscation', 'lateral', 'privesc', 'shares', 'chain', 'reportgen', 'interactive', 'helptext', 'config', 'menu', 'cli', 'entry']
-
-def _share_namespace():
-    """Give every module the same names the original single file had, so
-    later helpers are visible to earlier ones at call time."""
-    import importlib
-    mods = []
-    ns = {}
-    for name in _ORDER:
-        mod = importlib.import_module(f"{__name__}.{name}")
-        mods.append(mod)
-        ns.update({k: v for k, v in vars(mod).items() if not k.startswith("__")})
-    for mod in mods:
-        vars(mod).update(ns)
-
-_share_namespace()
-
-__all__ = ["APP_NAME", "VERSION", "DEVELOPER", "WEBSITE"]
-
+__version__ = "v1.1"
+__author__ = "khaled.s.haddad"
+__website__ = "owlsec.org"
+__license__ = "GPL-3.0"

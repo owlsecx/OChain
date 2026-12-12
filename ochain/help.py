@@ -1,9 +1,11 @@
-from .interactive import *  # noqa: F401,F403
-from . import interactive as _interactive
-globals().update({k: v for k, v in vars(_interactive).items() if not k.startswith("__")})
+from __future__ import annotations
 
-#   HELP
-# ══════════════════════════════════════════════════════════════════════════════
+from . import logging_setup
+
+from typing import List
+
+from .terminal_colors_styles import C, color
+from .data_classes import TERM_WIDTH
 
 def show_help():
     W = TERM_WIDTH
@@ -84,9 +86,11 @@ def show_help():
     print(color("╚" + "═" * (W - 2) + "╝", C.CYAN))
     print()
 
+
 def _help_title(text: str, W: int):
     padded = text.center(W - 2)
     print(color("║", C.CYAN) + color(padded, C.BOLD, C.WHITE) + color("║", C.CYAN))
+
 
 def _help_section(title: str, lines: List[str], W: int):
     inner = W - 4
@@ -101,5 +105,3 @@ def _help_section(title: str, lines: List[str], W: int):
               " " * max(lpad, 0) + "  " + color("║", C.CYAN))
     blank = " " * (W - 2)
     print(color("║", C.CYAN) + blank + color("║", C.CYAN))
-
-# ══════════════════════════════════════════════════════════════════════════════
