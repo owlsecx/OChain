@@ -10,11 +10,11 @@ SSH · privilege escalation · shares · credentials — with MITRE ATT&CK mappi
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/Version-1.1-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OChain/releases/tag/v1.1"><b>⬇️ Download v1.1</b></a> ·
+  <a href="https://github.com/owlsecx/OChain/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -70,7 +70,7 @@ and hard safety guards, not a cloud platform. That is OChain.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OChain` from the
-[v1.1 release](https://github.com/owlsecx/OChain/releases/tag/v1.1):
+[v1.0 release](https://github.com/owlsecx/OChain/releases/tag/v1.0):
 
 ```bash
 chmod +x OChain

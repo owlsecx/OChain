@@ -10,7 +10,7 @@ from .terminal_colors_styles import C
 APP_NAME    = "OChain"
 
 
-VERSION     = "v1.1"
+VERSION     = "v1.0"
 
 
 DEVELOPER   = "khaled.s.haddad"
