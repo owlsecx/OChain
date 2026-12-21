@@ -2,6 +2,7 @@
 
 [Desktop Entry]
 Type=Application
+Version=1.0
 Name=OChain
 GenericName=Propagation Path Discovery & Host BAS
 Comment=Host propagation-path discovery and BAS (SSH, privesc, shares, credentials) with MITRE mapping — distinct from OCymulate C2 beacon BAS
